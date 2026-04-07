@@ -78,20 +78,21 @@ class DocumentoServiceImplTest {
         request.setArchivo(file);
 
         when(minioProperties.getDefaultBucket()).thenReturn("sgde-files");
-        when(documentoMapper.toEntity(any(), isNull(), anyString(), anyString(), anyString(), anyString(), anyLong())).thenAnswer(invocation -> {
-            Documento entity = new Documento();
-            entity.setNumeroRadicado(invocation.getArgument(2));
-            entity.setArchivoObjectKey(invocation.getArgument(3));
-            entity.setArchivoNombreOriginal(invocation.getArgument(4));
-            entity.setArchivoContentType(invocation.getArgument(5));
-            entity.setArchivoTamanio(invocation.getArgument(6));
-            entity.setTipoDocumento("Oficio");
-            entity.setTipoRadicado("Interno");
-            entity.setTitulo("Doc");
-            entity.setFechaDocumento(LocalDate.now());
-            entity.setDependenciaId(1L);
-            return entity;
-        });
+        when(documentoMapper.toEntity(any(), isNull(), anyString(), anyString(), anyString(), anyString(), anyLong()))
+                .thenAnswer(invocation -> {
+                    Documento entity = new Documento();
+                    entity.setNumeroRadicado(invocation.getArgument(2));
+                    entity.setArchivoObjectKey(invocation.getArgument(3));
+                    entity.setArchivoNombreOriginal(invocation.getArgument(4));
+                    entity.setArchivoContentType(invocation.getArgument(5));
+                    entity.setArchivoTamanio(invocation.getArgument(6));
+                    entity.setTipoDocumento("Oficio");
+                    entity.setTipoRadicado("Interno");
+                    entity.setTitulo("Doc");
+                    entity.setFechaDocumento(LocalDate.now());
+                    entity.setDependenciaId(1L);
+                    return entity;
+                });
         when(documentoRepository.save(any(Documento.class))).thenAnswer(invocation -> {
             Documento entity = invocation.getArgument(0);
             entity.setId(1L);
@@ -143,4 +144,3 @@ class DocumentoServiceImplTest {
         verify(documentoRepository).delete(documento);
     }
 }
-

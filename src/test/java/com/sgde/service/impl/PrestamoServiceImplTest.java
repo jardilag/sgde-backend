@@ -122,4 +122,3 @@ class PrestamoServiceImplTest {
         return request;
     }
 }
-

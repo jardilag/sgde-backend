@@ -44,7 +44,8 @@ public class TransferenciaServiceImpl implements TransferenciaService {
         Specification<Transferencia> specification = Specification
                 .where(TransferenciaSpecifications.byQ(filterRequest.getQ()))
                 .and(TransferenciaSpecifications.byTipoTransferencia(filterRequest.getTipoTransferencia()))
-                .and(TransferenciaSpecifications.byFechaBetween(filterRequest.getFechaDesde(), filterRequest.getFechaHasta()))
+                .and(TransferenciaSpecifications.byFechaBetween(filterRequest.getFechaDesde(),
+                        filterRequest.getFechaHasta()))
                 .and(TransferenciaSpecifications.byExpedienteId(filterRequest.getExpedienteId()));
 
         Pageable pageable = PageRequest.of(filterRequest.getPage(), filterRequest.getPageSize());
@@ -108,7 +109,8 @@ public class TransferenciaServiceImpl implements TransferenciaService {
 
     private void validateTipoTransferencia(String tipoTransferencia) {
         if (tipoTransferencia == null || tipoTransferencia.isBlank()
-                || (!"Primaria".equalsIgnoreCase(tipoTransferencia) && !"Secundaria".equalsIgnoreCase(tipoTransferencia))) {
+                || (!"Primaria".equalsIgnoreCase(tipoTransferencia)
+                        && !"Secundaria".equalsIgnoreCase(tipoTransferencia))) {
             throw new BusinessException("tipoTransferencia debe ser Primaria o Secundaria");
         }
     }
@@ -130,7 +132,7 @@ public class TransferenciaServiceImpl implements TransferenciaService {
     private boolean isEligible(Expediente expediente) {
         return expediente.getEstadoActual() != null
                 && ("Cerrado".equalsIgnoreCase(expediente.getEstadoActual())
-                || "Reabierto".equalsIgnoreCase(expediente.getEstadoActual()));
+                        || "Reabierto".equalsIgnoreCase(expediente.getEstadoActual()));
     }
 
     private String buildCsv(Transferencia transferencia) {
@@ -153,4 +155,3 @@ public class TransferenciaServiceImpl implements TransferenciaService {
         return '"' + value.replace("\"", "\"\"") + '"';
     }
 }
-

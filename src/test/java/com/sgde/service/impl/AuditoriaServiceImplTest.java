@@ -46,15 +46,17 @@ class AuditoriaServiceImplTest {
         registro.setAccion("CREATE");
         registro.setFechaEvento(LocalDateTime.now());
 
-        when(auditoriaRegistroRepository.findAll(org.mockito.ArgumentMatchers.<Specification<AuditoriaRegistro>>any(), any(org.springframework.data.domain.Pageable.class)))
+        when(auditoriaRegistroRepository.findAll(org.mockito.ArgumentMatchers.<Specification<AuditoriaRegistro>>any(),
+                any(org.springframework.data.domain.Pageable.class)))
                 .thenReturn(new PageImpl<>(List.of(registro)));
-        when(auditoriaRegistroMapper.toResponse(registro)).thenReturn(com.sgde.dto.response.AuditoriaRegistroResponse.builder()
-                .id(1L)
-                .usuario("juan")
-                .entidadAfectada("Expediente")
-                .accion("CREATE")
-                .fechaEvento(registro.getFechaEvento())
-                .build());
+        when(auditoriaRegistroMapper.toResponse(registro))
+                .thenReturn(com.sgde.dto.response.AuditoriaRegistroResponse.builder()
+                        .id(1L)
+                        .usuario("juan")
+                        .entidadAfectada("Expediente")
+                        .accion("CREATE")
+                        .fechaEvento(registro.getFechaEvento())
+                        .build());
 
         var page = auditoriaService.findAll(filter);
 
@@ -89,7 +91,8 @@ class AuditoriaServiceImplTest {
         registro.setDescripcion("ok");
         registro.setFechaEvento(LocalDateTime.of(2026, 1, 10, 10, 0));
 
-        when(auditoriaRegistroRepository.findAll(org.mockito.ArgumentMatchers.<Specification<AuditoriaRegistro>>any(), any(org.springframework.data.domain.Sort.class)))
+        when(auditoriaRegistroRepository.findAll(org.mockito.ArgumentMatchers.<Specification<AuditoriaRegistro>>any(),
+                any(org.springframework.data.domain.Sort.class)))
                 .thenReturn(List.of(registro));
 
         var export = auditoriaService.export(filter);
@@ -99,4 +102,3 @@ class AuditoriaServiceImplTest {
         assertThat(export.contentBase64()).isNotBlank();
     }
 }
-

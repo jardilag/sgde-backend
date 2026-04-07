@@ -139,4 +139,3 @@ class ExpedienteServiceImplTest {
         return request;
     }
 }
-
