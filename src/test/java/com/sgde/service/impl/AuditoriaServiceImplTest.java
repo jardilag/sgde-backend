@@ -14,6 +14,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.data.domain.PageImpl;
+import org.springframework.data.jpa.domain.Specification;
 
 import com.sgde.dto.request.AuditoriaFilterRequest;
 import com.sgde.entity.AuditoriaRegistro;
@@ -45,7 +46,7 @@ class AuditoriaServiceImplTest {
         registro.setAccion("CREATE");
         registro.setFechaEvento(LocalDateTime.now());
 
-        when(auditoriaRegistroRepository.findAll(any(org.springframework.data.jpa.domain.Specification.class), any(org.springframework.data.domain.Pageable.class)))
+        when(auditoriaRegistroRepository.findAll(org.mockito.ArgumentMatchers.<Specification<AuditoriaRegistro>>any(), any(org.springframework.data.domain.Pageable.class)))
                 .thenReturn(new PageImpl<>(List.of(registro)));
         when(auditoriaRegistroMapper.toResponse(registro)).thenReturn(com.sgde.dto.response.AuditoriaRegistroResponse.builder()
                 .id(1L)
@@ -88,7 +89,7 @@ class AuditoriaServiceImplTest {
         registro.setDescripcion("ok");
         registro.setFechaEvento(LocalDateTime.of(2026, 1, 10, 10, 0));
 
-        when(auditoriaRegistroRepository.findAll(any(org.springframework.data.jpa.domain.Specification.class), any(org.springframework.data.domain.Sort.class)))
+        when(auditoriaRegistroRepository.findAll(org.mockito.ArgumentMatchers.<Specification<AuditoriaRegistro>>any(), any(org.springframework.data.domain.Sort.class)))
                 .thenReturn(List.of(registro));
 
         var export = auditoriaService.export(filter);

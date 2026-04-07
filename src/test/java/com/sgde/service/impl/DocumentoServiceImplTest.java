@@ -24,7 +24,6 @@ import com.sgde.config.MinioProperties;
 import com.sgde.dto.request.DocumentoCreateRequest;
 import com.sgde.dto.request.DocumentoUpdateRequest;
 import com.sgde.entity.Documento;
-import com.sgde.entity.Expediente;
 import com.sgde.exception.BusinessException;
 import com.sgde.exception.ResourceNotFoundException;
 import com.sgde.mapper.DocumentoMapper;

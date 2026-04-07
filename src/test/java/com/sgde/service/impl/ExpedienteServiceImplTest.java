@@ -19,7 +19,6 @@ import com.sgde.dto.request.ExpedienteCerrarRequest;
 import com.sgde.dto.request.ExpedienteCreateRequest;
 import com.sgde.dto.request.ExpedienteUpdateRequest;
 import com.sgde.entity.Expediente;
-import com.sgde.entity.Subserie;
 import com.sgde.exception.BusinessException;
 import com.sgde.exception.ResourceNotFoundException;
 import com.sgde.mapper.DocumentoExpedienteMapper;
